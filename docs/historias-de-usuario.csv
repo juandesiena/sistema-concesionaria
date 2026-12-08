@@ -1,0 +1,149 @@
+﻿"Issue Id","Issue Type","Summary","Description","Priority","Parent"
+"1","Epic","Catálogo público","Listado, búsqueda, filtros y ficha de los vehículos para los visitantes.","Medium",""
+"2","Epic","Consultas","Formas de contacto de los visitantes por un vehículo.","Medium",""
+"3","Epic","Información del negocio","Secciones públicas del concesionario y de la gestoría.","Medium",""
+"4","Epic","Acceso y usuarios","Login, usuarios y permisos por rol.","Medium",""
+"5","Epic","Gestión de vehículos","ABM de vehículos, fotos, estados y publicación desde el panel.","Medium",""
+"6","Epic","Gestión de consultas","Bandeja de consultas recibidas en el panel.","Medium",""
+"7","Epic","Edición de información","Edición de la información del concesionario y de la gestoría.","Medium",""
+"8","Story","HU-01 Ver listado de autos","Como visitante, quiero ver el listado de autos publicados para conocer qué tiene el concesionario.
+
+Criterios de aceptación:
+* Solo veo autos publicados y en estado disponible o reservado.
+* Cada tarjeta muestra foto principal, marca, modelo, año, kilometraje y precio con su moneda.
+* Los autos reservados muestran la etiqueta Reservado.
+* Si no hay autos, veo un mensaje en lugar de una pantalla vacía.","High","1"
+"9","Story","HU-02 Filtrar y buscar autos","Como visitante, quiero filtrar y buscar por marca, modelo, precio, año y kilometraje para encontrar rápido lo que busco.
+
+Criterios de aceptación:
+* Al elegir una marca, solo veo autos de esa marca.
+* Si combino varios filtros, el resultado cumple todos a la vez.
+* Si no hay resultados, veo un mensaje claro.","High","1"
+"10","Story","HU-03 Ver ficha del auto","Como visitante, quiero ver la ficha completa de un auto para conocer todos sus datos antes de consultar.
+
+Criterios de aceptación:
+* Veo versión, año, kilometraje, color, motor, combustible, transmisión, carrocería, equipamiento y descripción.
+* Accedo desde la URL con el slug del auto.
+* Veo los botones de consulta y de WhatsApp.","High","1"
+"11","Story","HU-04 Ver galería de fotos","Como visitante, quiero ver una galería de fotos del auto para apreciar su estado.
+
+Criterios de aceptación:
+* Veo la foto principal primero y puedo navegar las demás en el orden definido.
+* Si el auto no tiene fotos, se muestra una imagen por defecto.","Medium","1"
+"12","Story","HU-05 Enviar consulta por un auto","Como visitante, quiero enviar una consulta por un auto para que el concesionario se comunique conmigo.
+
+Criterios de aceptación:
+* Debo completar nombre, un medio de contacto y mensaje.
+* No puedo enviarla sin aceptar la política de privacidad.
+* Al enviarla veo una confirmación y la consulta queda guardada con fecha y el auto asociado.","High","2"
+"13","Story","HU-06 Contactar por WhatsApp","Como visitante, quiero contactar por WhatsApp desde la ficha del auto para recibir respuesta rápida.
+
+Criterios de aceptación:
+* El botón abre WhatsApp con el número del concesionario.
+* El mensaje viene precargado con el nombre del auto y el link a su ficha.","High","2"
+"14","Story","HU-07 Ver Quiénes somos y mapa","Como visitante, quiero ver la historia, los datos de contacto, los horarios y el mapa del concesionario para conocerlo y saber cómo llegar.
+
+Criterios de aceptación:
+* Veo la historia, la dirección, el teléfono, el email, los horarios y el Instagram.
+* Veo el mapa de Google con la ubicación y un botón Cómo llegar.
+* El teléfono se puede tocar para llamar desde el celular.","High","3"
+"15","Story","HU-08 Ver gestoría y contactarla","Como visitante, quiero ver la sección de gestoría con botones de contacto para consultar un trámite sin dar explicaciones.
+
+Criterios de aceptación:
+* Veo la descripción y los datos de contacto de la gestoría.
+* Veo el botón de WhatsApp con un mensaje precargado.
+* No hay formulario.","High","3"
+"16","Story","HU-09 Iniciar sesión","Como administrador o vendedor, quiero iniciar sesión para acceder al panel.
+
+Criterios de aceptación:
+* Con credenciales válidas accedo al panel.
+* Con credenciales incorrectas o un usuario desactivado veo un error y no accedo.
+* Sin sesión iniciada no puedo entrar a ninguna ruta del panel.","High","4"
+"17","Story","HU-10 Gestionar vendedores","Como administrador, quiero crear, desactivar y editar vendedores para controlar quién accede al sistema.
+
+Criterios de aceptación:
+* Solo el administrador accede a esta pantalla.
+* Puedo crear un vendedor con nombre, email único y contraseña.
+* Puedo desactivar un vendedor, que deja de poder iniciar sesión sin perder su historial.
+* Las contraseñas se guardan encriptadas.","High","4"
+"18","Story","HU-11 Permisos por rol","Como sistema, quiero restringir funciones según el rol para proteger los datos.
+
+Criterios de aceptación:
+* Un vendedor no puede acceder a la gestión de usuarios ni a la edición de la información del negocio.
+* Si intenta entrar por URL o por la API, recibe un error de acceso denegado.
+* El administrador accede a todo.","High","4"
+"19","Story","HU-12 Cargar vehículo","Como vendedor, quiero cargar un vehículo con sus datos para publicarlo en el catálogo.
+
+Criterios de aceptación:
+* No puedo guardar si faltan datos obligatorios (marca, modelo, año, precio, moneda).
+* Al guardarlo se genera su slug y se registra la fecha de carga.
+* El auto queda oculto hasta que se publique (HU-16).","High","5"
+"20","Story","HU-13 Editar vehículo","Como vendedor, quiero editar un vehículo para corregir o actualizar su información.
+
+Criterios de aceptación:
+* Se cargan los datos actuales en el formulario.
+* Se aplican las mismas validaciones que al crearlo.
+* El slug no cambia aunque se editen los datos.","High","5"
+"21","Story","HU-14 Gestionar fotos del vehículo","Como vendedor, quiero subir varias fotos, elegir la principal y ordenarlas para mostrar bien el auto.
+
+Criterios de aceptación:
+* Puedo subir varias imágenes a la vez, solo en formatos permitidos y con un tamaño máximo.
+* Puedo elegir una única foto principal.
+* Puedo cambiar el orden y eliminar fotos.
+* Si elimino la principal, el sistema asigna otra automáticamente.","High","5"
+"22","Story","HU-15 Cambiar estado de venta","Como vendedor, quiero cambiar el estado de un auto (disponible, reservado, vendido) y registrar fecha y precio final de venta para mantener el stock al día y tener datos para reportes.
+
+Criterios de aceptación:
+* Un auto vendido requiere fecha de venta y precio final.
+* Un auto vendido no aparece en el catálogo público, pero se conserva en el panel.
+* Un auto reservado sigue visible en el catálogo con la etiqueta Reservado.
+* Si vuelvo a marcar un auto reservado como disponible, la etiqueta desaparece.","High","5"
+"23","Story","HU-16 Publicar u ocultar vehículo","Como vendedor, quiero publicar u ocultar un auto del catálogo para controlar cuándo se ve.
+
+Criterios de aceptación:
+* Un auto nuevo se crea sin publicar.
+* Un auto oculto no aparece en el catálogo ni abre desde su link.
+* No se puede publicar un auto sin al menos una foto.","High","5"
+"24","Story","HU-17 Listado de vehículos en el panel","Como vendedor, quiero ver un listado de todos los vehículos del panel con filtros por estado para gestionarlos fácilmente.
+
+Criterios de aceptación:
+* Veo todos los autos, incluidos los vendidos y los ocultos.
+* Puedo filtrar por estado de venta y por publicado.
+* Desde cada fila accedo a editar y a cambiar estado.","Medium","5"
+"25","Story","HU-18 Administrar marcas y modelos","Como administrador, quiero administrar marcas y modelos para que las listas de selección estén ordenadas.
+
+Criterios de aceptación:
+* Solo el administrador puede crearlos o editarlos.
+* No puedo repetir una marca ni un modelo dentro de la misma marca.
+* No puedo eliminar una marca o un modelo que tenga autos asociados.","Medium","5"
+"26","Story","HU-19 Ver bandeja de consultas","Como vendedor, quiero ver la bandeja de consultas recibidas, con el auto asociado, para responder a los interesados.
+
+Criterios de aceptación:
+* Veo las consultas ordenadas de la más reciente a la más antigua.
+* Cada una muestra nombre, contacto, mensaje, fecha y el auto asociado, con link a su ficha.
+* Puedo filtrar por leídas y no leídas.","High","6"
+"27","Story","HU-20 Marcar consulta como leída","Como vendedor, quiero marcar una consulta como leída para saber cuáles me faltan atender.
+
+Criterios de aceptación:
+* Puedo marcar una consulta como leída y volver a marcarla como no leída.
+* Se ve la cantidad de consultas sin leer.","Medium","6"
+"28","Story","HU-21 Editar información del concesionario","Como administrador, quiero editar la información del concesionario para mantenerla actualizada.
+
+Criterios de aceptación:
+* Solo el administrador puede editarla.
+* Se cargan los datos actuales en el formulario.
+* Los cambios se ven de inmediato en el sitio público.
+* Email, teléfono y link del mapa se validan antes de guardar.","Medium","7"
+"29","Story","HU-22 Editar información de la gestoría","Como administrador, quiero editar la información de la gestoría para mantenerla actualizada.
+
+Criterios de aceptación:
+* Solo el administrador puede editarla.
+* Se cargan los datos actuales en el formulario.
+* Los cambios se ven de inmediato en el sitio público.
+* Email, teléfono y link del mapa se validan antes de guardar.","Medium","7"
+"30","Story","HU-23 Aviso de auto vendido","Como visitante, quiero ver un aviso claro si abro el link de un auto que ya se vendió para entender qué pasó y ver otras opciones.
+
+Criterios de aceptación:
+* Al abrir el link de un auto vendido, veo Este vehículo ya fue vendido.
+* Se me sugieren otros autos de la misma marca o de un precio similar.
+* Si el auto está oculto (no publicado), veo No encontrado y no el aviso de vendido.","Medium","1"
