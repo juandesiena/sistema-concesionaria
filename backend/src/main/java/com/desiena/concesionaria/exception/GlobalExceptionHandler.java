@@ -1,8 +1,11 @@
 package com.desiena.concesionaria.exception;
 
 import com.desiena.concesionaria.dto.ErrorResponse;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -18,8 +21,13 @@ public class GlobalExceptionHandler {
     // no le damos pistas a quien intente adivinar credenciales.
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorResponse> manejarAutenticacion(AuthenticationException ex) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(new ErrorResponse(401, "Email o contraseña incorrectos", null));
+        return respuesta(HttpStatus.UNAUTHORIZED, "Email o contraseña incorrectos", null);
+    }
+
+    // El usuario inició sesión, pero su rol no alcanza para esta acción (403).
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> manejarAccesoDenegado(AccessDeniedException ex) {
+        return respuesta(HttpStatus.FORBIDDEN, "No tenés permisos para realizar esta acción", null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -27,7 +35,31 @@ public class GlobalExceptionHandler {
         Map<String, String> detalles = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors()
                 .forEach(error -> detalles.putIfAbsent(error.getField(), error.getDefaultMessage()));
-        return ResponseEntity.badRequest()
-                .body(new ErrorResponse(400, "Datos inválidos", detalles));
+        return respuesta(HttpStatus.BAD_REQUEST, "Datos inválidos", detalles);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> manejarCuerpoInvalido(HttpMessageNotReadableException ex) {
+        return respuesta(HttpStatus.BAD_REQUEST, "El cuerpo de la solicitud no es válido", null);
+    }
+
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ResponseEntity<ErrorResponse> manejarNoEncontrado(RecursoNoEncontradoException ex) {
+        return respuesta(HttpStatus.NOT_FOUND, ex.getMessage(), null);
+    }
+
+    @ExceptionHandler(ConflictoException.class)
+    public ResponseEntity<ErrorResponse> manejarConflicto(ConflictoException ex) {
+        return respuesta(HttpStatus.CONFLICT, ex.getMessage(), null);
+    }
+
+    // Red de seguridad: si dos personas guardan lo mismo a la vez y la base lo rechaza por duplicado.
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> manejarIntegridad(DataIntegrityViolationException ex) {
+        return respuesta(HttpStatus.CONFLICT, "El dato ya existe o está siendo usado por otro registro", null);
+    }
+
+    private ResponseEntity<ErrorResponse> respuesta(HttpStatus estado, String mensaje, Map<String, String> detalles) {
+        return ResponseEntity.status(estado).body(new ErrorResponse(estado.value(), mensaje, detalles));
     }
 }
