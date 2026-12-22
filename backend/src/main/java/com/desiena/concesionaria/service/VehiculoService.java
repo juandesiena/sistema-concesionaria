@@ -23,20 +23,49 @@ public class VehiculoService {
     private final ModeloRepository modeloRepository;
     private final UsuarioRepository usuarioRepository;
 
+    @Transactional(readOnly = true)
+    public VehiculoResponse obtener(Long id) {
+        return aRespuesta(buscar(id));
+    }
+
     /**
      * Crea un vehículo oculto y disponible (HU-16: se publica después, con al menos una foto).
      * emailVendedor viene del token: queda registrado quién lo cargó.
      */
     @Transactional
     public VehiculoResponse crear(VehiculoRequest request, String emailVendedor) {
-        Modelo modelo = modeloRepository.findById(request.modeloId())
-                .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No existe el modelo con id " + request.modeloId()));
-
+        Modelo modelo = buscarModelo(request.modeloId());
         Usuario vendedor = usuarioRepository.findByEmail(emailVendedor)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No se encontró el usuario que carga el vehículo"));
 
         Vehiculo vehiculo = new Vehiculo();
+        aplicarDatos(vehiculo, request, modelo);
+        vehiculo.setEstadoVenta(EstadoVenta.DISPONIBLE);
+        vehiculo.setPublicado(false);
+        vehiculo.setVendedor(vendedor);
+
+        // El slug necesita el id, que MySQL asigna al guardar: primero se guarda y después se completa.
+        vehiculo = vehiculoRepository.save(vehiculo);
+        vehiculo.setSlug(generarSlug(vehiculo));
+        vehiculo = vehiculoRepository.save(vehiculo);
+
+        return aRespuesta(vehiculo);
+    }
+
+    /**
+     * Edita los datos del vehículo (HU-13). El slug NO cambia: los links ya compartidos siguen funcionando.
+     * Tampoco se tocan el estado de venta, la publicación, el vendedor ni la fecha de carga.
+     */
+    @Transactional
+    public VehiculoResponse actualizar(Long id, VehiculoRequest request) {
+        Vehiculo vehiculo = buscar(id);
+        Modelo modelo = buscarModelo(request.modeloId());
+
+        aplicarDatos(vehiculo, request, modelo);
+        return aRespuesta(vehiculoRepository.save(vehiculo));
+    }
+
+    private void aplicarDatos(Vehiculo vehiculo, VehiculoRequest request, Modelo modelo) {
         vehiculo.setModelo(modelo);
         vehiculo.setVersion(limpiar(request.version()));
         vehiculo.setAnio(request.anio());
@@ -54,20 +83,24 @@ public class VehiculoService {
         vehiculo.setCarroceria(request.carroceria());
         vehiculo.setPrecio(request.precio());
         vehiculo.setMoneda(request.moneda());
-        vehiculo.setEstadoVenta(EstadoVenta.DISPONIBLE);
-        vehiculo.setPublicado(false);
-        vehiculo.setVendedor(vendedor);
+    }
 
-        // El slug necesita el id, que MySQL asigna al guardar: primero se guarda y después se completa.
-        vehiculo = vehiculoRepository.save(vehiculo);
-        vehiculo.setSlug(SlugGenerator.generar(
-                modelo.getMarca().getNombre(),
-                modelo.getNombre(),
+    private Vehiculo buscar(Long id) {
+        return vehiculoRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el vehículo con id " + id));
+    }
+
+    private Modelo buscarModelo(Long modeloId) {
+        return modeloRepository.findById(modeloId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el modelo con id " + modeloId));
+    }
+
+    private String generarSlug(Vehiculo vehiculo) {
+        return SlugGenerator.generar(
+                vehiculo.getModelo().getMarca().getNombre(),
+                vehiculo.getModelo().getNombre(),
                 String.valueOf(vehiculo.getAnio()),
-                String.valueOf(vehiculo.getId())));
-        vehiculo = vehiculoRepository.save(vehiculo);
-
-        return aRespuesta(vehiculo);
+                String.valueOf(vehiculo.getId()));
     }
 
     private String limpiar(String texto) {
