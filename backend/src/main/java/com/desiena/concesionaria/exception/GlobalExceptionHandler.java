@@ -10,6 +10,9 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import tools.jackson.databind.exc.InvalidFormatException;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -40,6 +43,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> manejarCuerpoInvalido(HttpMessageNotReadableException ex) {
+        if (ex.getCause() instanceof InvalidFormatException formato
+                && formato.getTargetType() != null
+                && formato.getTargetType().isEnum()) {
+            String campo = formato.getPath().isEmpty() ? "" : formato.getPath().getFirst().getPropertyName();
+            String valores = Arrays.stream(formato.getTargetType().getEnumConstants())
+                    .map(Object::toString)
+                    .collect(Collectors.joining(" o "));
+            return respuesta(HttpStatus.BAD_REQUEST, "Datos inválidos",
+                    Map.of(campo, "Valor no válido. Opciones: " + valores));
+        }
         return respuesta(HttpStatus.BAD_REQUEST, "El cuerpo de la solicitud no es válido", null);
     }
 
