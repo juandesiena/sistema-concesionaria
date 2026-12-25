@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tools.jackson.databind.exc.InvalidFormatException;
 import java.util.Arrays;
 import java.util.stream.Collectors;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -70,6 +71,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> manejarIntegridad(DataIntegrityViolationException ex) {
         return respuesta(HttpStatus.CONFLICT, "El dato ya existe o está siendo usado por otro registro", null);
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse> manejarEstado(ResponseStatusException ex) {
+        String mensaje = ex.getReason() != null ? ex.getReason() : ex.getMessage();
+        return respuesta(HttpStatus.valueOf(ex.getStatusCode().value()), mensaje, null);
     }
 
     private ResponseEntity<ErrorResponse> respuesta(HttpStatus estado, String mensaje, Map<String, String> detalles) {
