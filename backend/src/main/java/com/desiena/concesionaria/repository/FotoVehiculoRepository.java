@@ -13,4 +13,6 @@ public interface FotoVehiculoRepository extends JpaRepository<FotoVehiculo, Long
     Optional<FotoVehiculo> findByIdAndVehiculoId(Long id, Long vehiculoId);
 
     long countByVehiculoId(Long vehiculoId);
+
+    Optional<FotoVehiculo> findFirstByVehiculoIdAndPrincipalTrue(Long vehiculoId);
 }
