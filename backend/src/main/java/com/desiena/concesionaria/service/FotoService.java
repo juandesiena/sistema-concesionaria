@@ -80,7 +80,8 @@ public class FotoService {
         FotoVehiculo foto = new FotoVehiculo();
         foto.setVehiculo(vehiculo);
         foto.setUrl("/api/publico/fotos/" + nombre);
-        foto.setOrden((int) cantidad);
+        List<FotoVehiculo> existentes = fotoRepository.findByVehiculoIdOrderByOrdenAsc(vehiculoId);
+        foto.setOrden(existentes.isEmpty() ? 0 : existentes.get(existentes.size() - 1).getOrden() + 1);
         // La primera foto que se sube queda como principal.
         foto.setPrincipal(cantidad == 0);
         return aRespuesta(fotoRepository.save(foto));
