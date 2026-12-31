@@ -40,8 +40,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/login").permitAll()
-                        // Rutas públicas del catálogo (se usarán en las próximas historias).
+                        // Catálogo, ficha y fotos: lectura pública.
                         .requestMatchers(HttpMethod.GET, "/api/publico/**").permitAll()
+                        // Consultas de visitantes.
+                        .requestMatchers(HttpMethod.POST, "/api/publico/consultas").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
